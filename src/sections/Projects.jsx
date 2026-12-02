@@ -34,6 +34,19 @@ export default function Proj() {
       techStack: "Basic HTML/CSS/JS - Django - PostgreSQL",
     },
     {
+      id: 6,
+      title: "TickBit: Desktop Mascot",
+      text: `I didn't like any of the existing productivity apps, so I made my own. TickBit is a lightweight desktop app with a pixel-art mascot that pops up to remind you about tasks, routines and events. Vibe coded end to end with Claude Code.`,
+      image: "./images/tickbit_mascot.png",
+      imgW: 906,
+      imgH: 580,
+      builtFor: "Personal",
+      link: "https://github.com/JeffreyIsm/PersonalDesktop/releases/latest/download/TickBit-setup.exe",
+      linkLabel: "Download for Windows (.exe)",
+      linkReason: null,
+      techStack: "Tauri - Rust - React - TypeScript",
+    },
+    {
       id: 2,
       title: "ML Audio Denoise",
       text: `My brother was struggling to record videos with noisy background, so I ATTEMPTED to fix it...`,
@@ -233,7 +246,7 @@ export default function Proj() {
                       rel="noopener noreferrer"
                       className="underline text-red-400 hover:text-red-300 transition-colors"
                     >
-                      {selected.link}
+                      {selected.linkLabel ?? selected.link}
                     </a>
                   ) : (
                     <span className="text-gray-400">{selected.linkReason}</span>

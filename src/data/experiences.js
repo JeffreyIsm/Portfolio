@@ -11,6 +11,24 @@
 // step with `date` -- a single month like BCA's is just the year, not a range.
 export const experiences = [
   {
+    id: "gdplabs",
+    name: "GDP Labs",
+    year: "2026 - Present",
+    logo: "./images/gdp_logo.jpg",
+    image: "./images/gdp_logo.jpg",
+    role: "Product Manager Intern",
+    org: "GDP Labs",
+    date: "Oct 2026 - Present",
+    location: "Jakarta, Indonesia (Hybrid)",
+    description: [
+      "Developed and presented AI-driven visitor engagement recommendations to Galeri Indonesia Kaya's business and developer teams, designing a KPI-driven visitor journey and marketing funnel aligned with its six-month exhibition cycle.",
+      "Contributed to enterprise AI Digital Employees across Recruitment, Workforce Management, Payroll, and Audit; developed 168 PRD-traceable test cases for Recruitment and mapped CIA/CFE competencies and Indonesian regulations into an Auditor capability framework with 16 phased requirements, human-oversight guardrails, and evaluation gates.",
+      "Built 35 Python-based test agents and a 39-case evaluation checklist; migrated 14 Playwright/TypeScript E2E specs to the Page Object Model, resolving 5 test issues and raising staging pass rate from 53% to 98%.",
+    ],
+    techStack: ["Python", "Playwright", "TypeScript"],
+    logoRounded: false,
+  },
+  {
     id: "fundr",
     name: "Fundr.net.au",
     year: "2026 - Present",
