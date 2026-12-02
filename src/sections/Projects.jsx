@@ -41,8 +41,12 @@ export default function Proj() {
       imgW: 906,
       imgH: 580,
       builtFor: "Personal",
-      link: "https://github.com/JeffreyIsm/PersonalDesktop/releases/latest/download/TickBit-setup.exe",
-      linkLabel: "Download for Windows (.exe)",
+      link: null,
+      // `links` takes over from `link` when a project has several destinations.
+      links: [
+        { label: "Windows (.exe)", url: "https://github.com/JeffreyIsm/PersonalDesktop/releases/latest/download/TickBit-setup.exe" },
+        { label: "macOS (.dmg)", url: "https://github.com/JeffreyIsm/PersonalDesktop/releases/latest/download/TickBit.dmg" },
+      ],
       linkReason: null,
       techStack: "Tauri - Rust - React - TypeScript",
     },
@@ -238,18 +242,40 @@ export default function Proj() {
                   {selected.text}
                 </p>
                 <div className="mt-4 text-sm md:text-base text-white">
-                  <span className="font-bold">Link: </span>
-                  {selected.link ? (
-                    <a
-                      href={selected.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline text-red-400 hover:text-red-300 transition-colors"
-                    >
-                      {selected.linkLabel ?? selected.link}
-                    </a>
+                  {selected.links ? (
+                    <>
+                      <span className="font-bold">Download: </span>
+                      {selected.links.map((l, i) => (
+                        <span key={l.url}>
+                          {i > 0 && <span className="text-gray-500"> · </span>}
+                          <a
+                            href={l.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline text-red-400 hover:text-red-300 transition-colors"
+                          >
+                            {l.label}
+                          </a>
+                        </span>
+                      ))}
+                    </>
+                  ) : selected.link ? (
+                    <>
+                      <span className="font-bold">Link: </span>
+                      <a
+                        href={selected.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline text-red-400 hover:text-red-300 transition-colors"
+                      >
+                        {selected.link}
+                      </a>
+                    </>
                   ) : (
-                    <span className="text-gray-400">{selected.linkReason}</span>
+                    <>
+                      <span className="font-bold">Link: </span>
+                      <span className="text-gray-400">{selected.linkReason}</span>
+                    </>
                   )}
                 </div>
                 <div className="mt-1 text-sm md:text-base text-white">
